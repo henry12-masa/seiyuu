@@ -1,0 +1,11 @@
+---
+interface Props { id?: string; value?: string; compact?: boolean }
+const { id='voice-search', value='', compact=false }=Astro.props;
+---
+<form action="/search" role="search" class:list={['voice-searchbox',{compact}]}>
+ <label for={id}>声優名・作品名・役名から探す</label>
+ <div class="search-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id={id} type="search" name="q" value={value} placeholder="例：早見沙織、鬼滅の刃、ヨル" required maxlength="120"/><button type="submit" class="btn">検索 <span aria-hidden="true">→</span></button></div>
+</form>
+<style>
+.voice-searchbox{max-width:650px;margin-top:28px}.voice-searchbox label{display:block;font-size:.78rem;font-weight:500;margin-bottom:10px;color:var(--color-text-secondary)}.search-control{display:flex;align-items:center;padding:8px;gap:10px;border:1px solid var(--color-border-strong);border-radius:16px;background:var(--color-surface);box-shadow:0 6px 24px var(--color-shadow)}.search-control:focus-within{outline:2px solid var(--color-brand);outline-offset:3px}.search-control svg{width:23px;height:23px;flex:none;color:var(--color-brand);margin-left:10px}.search-control input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--color-text);font:inherit;padding:12px 0;font-size:.9rem}.search-control input::placeholder{color:var(--color-muted)}.search-control .btn{border-radius:10px;min-height:46px}.compact{margin-top:20px}@media(max-width:500px){.search-control{gap:6px;padding:6px}.search-control svg{width:20px;margin-left:6px}.search-control input{font-size:16px}.search-control input::placeholder{font-size:.75rem}.search-control .btn{padding-inline:15px}}
+</style>

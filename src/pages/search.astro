@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import VoiceSearch from '../components/VoiceSearch.astro';
+import DirectoryPager from '../components/DirectoryPager.astro';
+import PostCard from '../components/PostCard.astro';
+import {getVoiceDirectory,matchesVoice,pageNumber} from '../utils/directory';
+const query=(Astro.url.searchParams.get('q')??'').trim().slice(0,120),all=await getVoiceDirectory(Astro.locals);
+const found=query?all.filter(voice=>matchesVoice(voice,query)).sort((a,b)=>(a.data.reading||a.data.title).localeCompare(b.data.reading||b.data.title,'ja')):[];
+const perPage=24,pages=Math.max(1,Math.ceil(found.length/perPage)),page=pageNumber(Astro.url.searchParams.get('page'),pages),items=found.slice((page-1)*perPage,page*perPage);
+Astro.response.headers.set('Cache-Control','public, max-age=30');
+const suggestions=['鬼滅の刃','ONE PIECE','早見沙織'];
+---
+<Base title={query?`検索：${query}`:'声優・作品を検索'} description="掲載中の全声優を、名前・よみがな・ローマ字・出演作品・役名で横断検索できます。"><header class="band intro"><div class="frame"><p class="eyebrow">SEARCH · {all.length.toLocaleString('ja')} PROFILES</p><h1 class="intro__title">覚えている、<br/>その名前から。</h1><p class="intro__lead">全収録の声優・出演作品・役名を横断して検索します。</p><VoiceSearch value={query} id="search-page-query"/></div></header><section class="band section"><div class="frame">{query?<><p class="result-label">「{query}」の検索結果：{found.length.toLocaleString('ja')}名{found.length>0&&`（${page}/${pages}ページ）`}</p><div class="voice-grid">{items.map(post=><PostCard post={post}/>)}</div><DirectoryPager page={page} pages={pages} url={Astro.url}/>{items.length===0&&<div class="no-results"><h2>まだ、見つかりませんでした。</h2><p>短い語句や別の表記でも探してみてください。よみがな・カタカナ・全角半角の表記揺れにも対応しています。</p></div>}</>:<><p class="result-label">たとえば、こんな名前から。</p><div class="search-examples">{suggestions.map(name=><a class="chip" href={`/search?q=${encodeURIComponent(name)}`}>{name} ↗</a>)}</div></>}<a href="/voices" class="arrow-link">声優一覧を見る →</a></div></section></Base>
+<style>.result-label{font-size:.85rem;color:var(--color-muted);margin-bottom:25px}.search-examples{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 35px}.no-results{padding:35px 0;max-width:650px}.no-results h2{font-size:1.3rem}.no-results p{font-size:.9rem;line-height:1.9;color:var(--color-muted);margin:15px 0}.voice-grid{margin-bottom:30px}</style>

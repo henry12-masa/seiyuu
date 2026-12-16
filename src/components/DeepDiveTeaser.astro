@@ -1,0 +1,6 @@
+---
+import {deepDives} from '../data/deep-dives';
+---
+<section class="band section"><div class="frame"><div class="section-head"><div><p class="eyebrow">DEEPER INTO THE VOICE</p><h2>その配役には、もうひとつ先がある。</h2><p class="lead">旧作とリメイク、歴代キャスト、別役での再参加。公式資料を中心に比べる特集。</p></div><a class="arrow-link" href="/deep-dives">全{deepDives.length}本の特集を見る →</a></div><div class="dossier-grid">{deepDives.slice(0,6).map((item,i)=><a href={`/deep-dives#${item.id}`} class="dossier"><span class="number">0{i+1}</span><p class="label">{item.label}</p><h3>{item.title}</h3><span class="more">配役と出典を読む ↗</span></a>)}</div></div></section>
+<style>.lead{font-size:.8rem;color:var(--color-muted);margin-top:12px;line-height:1.8}.dossier-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.dossier{display:flex;flex-direction:column;color:var(--color-text);text-decoration:none;border:1px solid var(--color-border);background:var(--color-surface);border-radius:16px;padding:25px;gap:15px}.dossier:hover{border-color:var(--color-brand)}.number{font:400 1.8rem var(--font-mono);color:var(--color-brand)}.label{font-size:.67rem;color:var(--color-muted)}.dossier h3{font-size:1.08rem;line-height:1.85}.more{font-size:.72rem;color:var(--color-brand);margin-top:auto;padding-top:10px}@media(max-width:700px){.dossier-grid{grid-template-columns:1fr}}</style>
+

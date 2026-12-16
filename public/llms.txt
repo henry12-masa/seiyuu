@@ -1,0 +1,24 @@
+# 声をたどる
+
+> あの役から、次の作品へ。声優と代表作をつなぐキュレーションサイト。声優ごとの代表作と、作品から声優を引く索引があります。収録範囲と出典は専用ページにまとめています。
+
+- 公開URL: https://seiyuu.napoblog.com/
+- 運営: [ナポブログ](https://napoblog.com/)
+
+## 主なページ
+
+- [トップ](https://seiyuu.napoblog.com/)
+- [声優一覧](https://seiyuu.napoblog.com/voices)
+- [作品から探す](https://seiyuu.napoblog.com/works)
+- [声の深掘り(比較特集)](https://seiyuu.napoblog.com/deep-dives)
+- [収録範囲と出典](https://seiyuu.napoblog.com/sources)
+- [このサイトについて](https://seiyuu.napoblog.com/pages/about)
+
+## 機械可読データ
+
+- [サイトマップ](https://seiyuu.napoblog.com/sitemap.xml)
+- [RSSフィード](https://seiyuu.napoblog.com/rss.xml)
+
+最終更新: 2026-12-15
+
+<!-- aio-generated -->

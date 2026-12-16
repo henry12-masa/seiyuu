@@ -1,0 +1,41 @@
+---
+interface Props { id: string; label: string; noun: string; total: number; fields?: Array<{slug:string;label:string}>; paginated?: boolean }
+const {id,label,noun,total,fields=[],paginated=false}=Astro.props;
+---
+<section class="directory" data-directory data-noun={noun}>
+ <div class="directory__tools"><form action="/search"><label for={id}>{label}</label><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input type="search" id={id} name="q" placeholder="名前・よみがな・作品名・役名" data-directory-query/><button type="button" data-directory-reset aria-label="絞り込みを解除">クリア</button></div></form><div class="sort"><label for={`${id}-sort`}>表示順</label><select id={`${id}-sort`} data-directory-sort><option value="asc">五十音順</option><option value="desc">五十音の逆順</option></select></div></div>
+ {fields.length>0&&<div class="filter-pills" role="group" aria-label="活動分野で絞り込む"><button type="button" data-directory-field="" aria-pressed="true">すべて</button>{fields.map(field=><button type="button" data-directory-field={field.slug} aria-pressed="false">{field.label}</button>)}</div>}
+ <p class="directory__count" aria-live="polite" aria-atomic="true" data-directory-count>{total}{noun}を表示</p>
+ <div data-directory-grid class="voice-grid"><slot/></div>
+ <div class="directory__empty" data-directory-empty hidden><h2>条件に合う情報が見つかりませんでした</h2><p>別の語句を入力するか、絞り込みを解除してください。</p><button class="btn btn--ghost" type="button" data-directory-reset>絞り込みを解除</button></div>
+ {paginated&&<p class="directory__hint">絞り込みは表示中のページが対象です。サイト全体は<a href="/search">検索ページ</a>で探せます。</p>}
+</section>
+<script>
+import {normalizeVoiceQuery} from '../utils/voices';
+document.querySelectorAll<HTMLElement>('[data-directory]').forEach(root=>{
+ const input=root.querySelector<HTMLInputElement>('[data-directory-query]')!;
+ const sort=root.querySelector<HTMLSelectElement>('[data-directory-sort]')!;
+ const grid=root.querySelector<HTMLElement>('[data-directory-grid]')!;
+ const items=Array.from(grid.querySelectorAll<HTMLElement>(':scope > [data-directory-item]'));
+ const count=root.querySelector<HTMLElement>('[data-directory-count]')!;
+ const empty=root.querySelector<HTMLElement>('[data-directory-empty]')!;
+ const buttons=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-directory-field]'));
+ let field='';
+ const update=()=>{
+  const query=normalizeVoiceQuery(input.value);
+  let visible=0;
+  items.sort((a,b)=>(a.dataset.order??'').localeCompare(b.dataset.order??'','ja')*(sort.value==='desc'?-1:1));
+  for(const item of items){const match=normalizeVoiceQuery(item.dataset.search??'').includes(query)&&(!field||(item.dataset.fields??'').split(' ').includes(field));item.hidden=!match;if(match)visible++;grid.append(item)}
+  count.textContent=`${visible}${root.dataset.noun}を表示${query||field?`（全${items.length}${root.dataset.noun}）`:''}`;
+  empty.hidden=visible>0;
+  buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.directoryField===field)));
+ };
+ input.addEventListener('input',update);sort.addEventListener('change',update);
+ buttons.forEach(button=>button.addEventListener('click',()=>{field=button.dataset.directoryField??'';update()}));
+ root.querySelectorAll<HTMLButtonElement>('[data-directory-reset]').forEach(button=>button.addEventListener('click',()=>{input.value='';field='';update();input.focus()}));
+ update();
+});
+</script>
+<style>
+.directory__tools{display:flex;align-items:end;gap:24px;justify-content:space-between}.directory__tools form{max-width:620px;flex:1}.directory__tools label{font-size:.75rem;color:var(--color-text-secondary);display:block;margin-bottom:9px}.directory__tools form>div{display:flex;align-items:center;gap:10px;background:var(--color-surface);border:1px solid var(--color-border-strong);border-radius:12px;padding:0 14px}.directory__tools form>div:focus-within{outline:2px solid var(--color-brand);outline-offset:2px}.directory__tools svg{width:20px;height:20px;color:var(--color-muted);flex:none}.directory__tools input{padding:15px 0;font:inherit;font-size:.85rem;min-width:0;flex:1;outline:0;border:0;background:transparent;color:var(--color-text)}.directory__tools button{border:0;background:none;color:var(--color-brand);font-size:.7rem;white-space:nowrap;cursor:pointer}.sort select{font:inherit;font-size:.8rem;padding:14px;border-radius:10px;border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text)}.filter-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.filter-pills button{font:inherit;font-size:.75rem;padding:9px 17px;border:1px solid var(--color-border);border-radius:24px;background:var(--color-surface);color:var(--color-text-secondary);cursor:pointer}.filter-pills button[aria-pressed=true]{background:var(--color-brand);border-color:var(--color-brand);color:var(--color-on-brand)}.directory__count{font-size:.75rem;color:var(--color-muted);margin:25px 0 18px}.directory__empty{text-align:center;padding:50px 20px}.directory__empty h2{font-size:1.1rem}.directory__empty p{font-size:.85rem;color:var(--color-muted);margin:16px 0 22px}.directory__hint{font-size:.75rem;color:var(--color-muted);margin-top:24px}.directory__hint a{color:var(--color-brand)}@media(max-width:550px){.directory__tools{align-items:stretch;flex-direction:column;gap:15px}.sort{display:flex;align-items:center;gap:15px}.sort label{margin:0}.sort select{padding:10px}.directory__tools input{font-size:16px}.directory__tools input::placeholder{font-size:.75rem}}
+</style>

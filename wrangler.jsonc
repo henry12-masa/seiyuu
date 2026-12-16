@@ -1,0 +1,39 @@
+{
+  "name": "seiyuu-curation",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-10-25",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "seiyuu.napoblog.com",
+      "custom_domain": true
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "seiyuu-curation",
+      "database_id": "3e3a7977-9301-4542-addb-08f5e91570f5"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "seiyuu-curation-media"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "* * * * *"
+    ]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SESSION",
+      "id": "1d920a787f8c4df6a7e55543b0f8099a"
+    }
+  ]
+}

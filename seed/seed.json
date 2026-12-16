@@ -1,0 +1,1312 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": {
+    "name": "声をたどる",
+    "description": "あの役から、次の作品へ。声優と代表作をつなぐキュレーション。",
+    "author": "声をたどる編集部"
+  },
+  "settings": {
+    "title": "声をたどる",
+    "tagline": "あの役から、次の作品へ。声優と代表作をつなぐキュレーション。"
+  },
+  "collections": [
+    {
+      "slug": "posts",
+      "label": "声優",
+      "labelSingular": "声優",
+      "urlPattern": "/voices/{slug}",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "scheduling",
+        "search",
+        "seo"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "featured_image",
+          "label": "Featured Image",
+          "type": "image"
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "excerpt",
+          "label": "Excerpt",
+          "type": "text"
+        },
+        {
+          "slug": "reading",
+          "label": "よみがな",
+          "type": "string",
+          "searchable": true
+        },
+        {
+          "slug": "roman",
+          "label": "ローマ字名",
+          "type": "string",
+          "searchable": true
+        },
+        {
+          "slug": "agency",
+          "label": "所属事務所",
+          "type": "string",
+          "searchable": true
+        },
+        {
+          "slug": "official_url",
+          "label": "公式プロフィール",
+          "type": "url",
+          "searchable": false
+        },
+        {
+          "slug": "works",
+          "label": "代表作と役名",
+          "type": "text",
+          "searchable": true
+        }
+      ]
+    },
+    {
+      "slug": "pages",
+      "label": "Pages",
+      "labelSingular": "Page",
+      "urlPattern": "/pages/{slug}",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "searchable": true
+        }
+      ]
+    }
+  ],
+  "taxonomies": [
+    {
+      "name": "category",
+      "label": "活動分野",
+      "labelSingular": "活動分野",
+      "hierarchical": true,
+      "collections": [
+        "posts"
+      ],
+      "terms": [
+        {
+          "slug": "anime",
+          "label": "アニメ"
+        },
+        {
+          "slug": "game",
+          "label": "ゲーム"
+        },
+        {
+          "slug": "dubbing",
+          "label": "吹き替え"
+        },
+        {
+          "slug": "narration",
+          "label": "ナレーション"
+        },
+        {
+          "slug": "radio",
+          "label": "ラジオ"
+        }
+      ]
+    },
+    {
+      "name": "tag",
+      "label": "作品",
+      "labelSingular": "作品",
+      "hierarchical": false,
+      "collections": [
+        "posts"
+      ],
+      "terms": []
+    }
+  ],
+  "bylines": [
+    {
+      "id": "editorial",
+      "slug": "editorial",
+      "displayName": "声をたどる編集部"
+    }
+  ],
+  "menus": [
+    {
+      "name": "primary",
+      "label": "メインメニュー",
+      "items": [
+        {
+          "type": "custom",
+          "label": "声優一覧",
+          "url": "/voices"
+        },
+        {
+          "type": "custom",
+          "label": "作品から探す",
+          "url": "/works"
+        },
+        {
+          "type": "custom",
+          "label": "活動分野",
+          "url": "/#fields"
+        },
+        {
+          "type": "custom",
+          "label": "このサイトについて",
+          "url": "/pages/about"
+        }
+      ]
+    }
+  ],
+  "widgetAreas": [
+    {
+      "name": "sidebar",
+      "label": "Sidebar",
+      "description": "Widget area displayed on single post pages",
+      "widgets": [
+        {
+          "type": "component",
+          "componentId": "core:search",
+          "title": "声優・作品を検索"
+        },
+        {
+          "type": "component",
+          "componentId": "core:categories",
+          "title": "活動分野"
+        }
+      ]
+    },
+    {
+      "name": "footer",
+      "label": "フッター",
+      "widgets": [
+        {
+          "type": "content",
+          "title": "編集方針",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "policy",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "policy-text",
+                  "text": "人気順ではなく、代表作から探す。公式情報を出典に、次の作品との出会いをつなぎます。",
+                  "marks": []
+                }
+              ],
+              "markDefs": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sections": [],
+  "content": {
+    "posts": [
+      {
+        "id": "nozawa-masako",
+        "slug": "nozawa-masako",
+        "status": "published",
+        "data": {
+          "title": "野沢雅子",
+          "reading": "のざわ まさこ",
+          "roman": "MASAKO NOZAWA",
+          "agency": "青二プロダクション",
+          "official_url": "https://www.aoni.co.jp/search/nozawa-masako.html",
+          "works": "ドラゴンボール：孫悟空／銀河鉄道999：星野鉄郎／ゲゲゲの鬼太郎：鬼太郎（第1・2期）",
+          "excerpt": "少年たちの冒険を声からたどる。孫悟空と星野鉄郎、それぞれの物語が入口になる。",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "b0",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s0",
+                  "text": "少年たちの冒険を声からたどる。孫悟空と星野鉄郎、それぞれの物語が入口になる。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b1",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": "代表作から聴いてみる",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s2",
+                  "text": "ドラゴンボール：孫悟空",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s3",
+                  "text": "銀河鉄道999：星野鉄郎",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b4",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s4",
+                  "text": "ゲゲゲの鬼太郎：鬼太郎（第1・2期）",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b6",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s6",
+                  "text": "公式情報を確認する",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b7",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s7",
+                  "text": "出演歴・所属は公式プロフィールで確認できます。作品・役名は代表的な出演歴の抜粋です。全出演作品の一覧ではありません。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "source",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "official",
+                  "href": "https://www.aoni.co.jp/search/nozawa-masako.html"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "link",
+                  "text": "青二プロダクション 公式プロフィール",
+                  "marks": [
+                    "official"
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b8",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s8",
+                  "text": "掲載情報の確認日：2026年10月25日。紹介文は編集部による作品選びの提案です。",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": {
+          "category": [
+            "anime",
+            "dubbing",
+            "narration",
+            "radio"
+          ]
+        }
+      },
+      {
+        "id": "kamiya-hiroshi",
+        "slug": "kamiya-hiroshi",
+        "status": "published",
+        "data": {
+          "title": "神谷浩史",
+          "reading": "かみや ひろし",
+          "roman": "HIROSHI KAMIYA",
+          "agency": "青二プロダクション",
+          "official_url": "https://www.aoni.co.jp/search/kamiya-hiroshi.html",
+          "works": "夏目友人帳：夏目貴志／進撃の巨人：リヴァイ／ONE PIECE：トラファルガー・ロー",
+          "excerpt": "夏目貴志からリヴァイへ。異なる作品の役柄を並べて、演技の違いを楽しみたい。",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "b0",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s0",
+                  "text": "夏目貴志からリヴァイへ。異なる作品の役柄を並べて、演技の違いを楽しみたい。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b1",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": "代表作から聴いてみる",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s2",
+                  "text": "夏目友人帳：夏目貴志",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s3",
+                  "text": "進撃の巨人：リヴァイ",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b4",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s4",
+                  "text": "ONE PIECE：トラファルガー・ロー",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b6",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s6",
+                  "text": "公式情報を確認する",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b7",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s7",
+                  "text": "出演歴・所属は公式プロフィールで確認できます。作品・役名は代表的な出演歴の抜粋です。全出演作品の一覧ではありません。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "source",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "official",
+                  "href": "https://www.aoni.co.jp/search/kamiya-hiroshi.html"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "link",
+                  "text": "青二プロダクション 公式プロフィール",
+                  "marks": [
+                    "official"
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b8",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s8",
+                  "text": "掲載情報の確認日：2026年10月25日。紹介文は編集部による作品選びの提案です。",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": {
+          "category": [
+            "anime",
+            "radio"
+          ]
+        }
+      },
+      {
+        "id": "sawashiro-miyuki",
+        "slug": "sawashiro-miyuki",
+        "status": "published",
+        "data": {
+          "title": "沢城みゆき",
+          "reading": "さわしろ みゆき",
+          "roman": "MIYUKI SAWASHIRO",
+          "agency": "青二プロダクション",
+          "official_url": "https://www.aoni.co.jp/search/sawashiro-miyuki.html",
+          "works": "ルパン三世：峰不二子／HUNTER × HUNTER：クラピカ／ソードアート・オンライン：シノン",
+          "excerpt": "アニメから吹き替え、番組ナレーションまで。いつもの声を別の場所でも探してみる。",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "b0",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s0",
+                  "text": "アニメから吹き替え、番組ナレーションまで。いつもの声を別の場所でも探してみる。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b1",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": "代表作から聴いてみる",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s2",
+                  "text": "ルパン三世：峰不二子",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s3",
+                  "text": "HUNTER × HUNTER：クラピカ",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b4",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s4",
+                  "text": "ソードアート・オンライン：シノン",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b6",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s6",
+                  "text": "公式情報を確認する",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b7",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s7",
+                  "text": "出演歴・所属は公式プロフィールで確認できます。作品・役名は代表的な出演歴の抜粋です。全出演作品の一覧ではありません。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "source",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "official",
+                  "href": "https://www.aoni.co.jp/search/sawashiro-miyuki.html"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "link",
+                  "text": "青二プロダクション 公式プロフィール",
+                  "marks": [
+                    "official"
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b8",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s8",
+                  "text": "掲載情報の確認日：2026年10月25日。紹介文は編集部による作品選びの提案です。",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": {
+          "category": [
+            "anime",
+            "game",
+            "dubbing",
+            "narration"
+          ]
+        }
+      },
+      {
+        "id": "hanazawa-kana",
+        "slug": "hanazawa-kana",
+        "status": "published",
+        "data": {
+          "title": "花澤香菜",
+          "reading": "はなざわ かな",
+          "roman": "KANA HANAZAWA",
+          "agency": "大沢事務所",
+          "official_url": "https://osawa-inc.co.jp/women/hanazawakana/",
+          "works": "PSYCHO-PASS サイコパス：常守朱／化物語：千石撫子／鬼滅の刃：甘露寺蜜璃",
+          "excerpt": "常守朱、千石撫子、甘露寺蜜璃。作品ごとに異なる人物の表情を、声から聴き比べる。",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "b0",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s0",
+                  "text": "常守朱、千石撫子、甘露寺蜜璃。作品ごとに異なる人物の表情を、声から聴き比べる。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b1",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": "代表作から聴いてみる",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s2",
+                  "text": "PSYCHO-PASS サイコパス：常守朱",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s3",
+                  "text": "化物語：千石撫子",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b4",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s4",
+                  "text": "鬼滅の刃：甘露寺蜜璃",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b6",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s6",
+                  "text": "公式情報を確認する",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b7",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s7",
+                  "text": "出演歴・所属は公式プロフィールで確認できます。作品・役名は代表的な出演歴の抜粋です。全出演作品の一覧ではありません。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "source",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "official",
+                  "href": "https://osawa-inc.co.jp/women/hanazawakana/"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "link",
+                  "text": "大沢事務所 公式プロフィール",
+                  "marks": [
+                    "official"
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b8",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s8",
+                  "text": "掲載情報の確認日：2026年10月25日。紹介文は編集部による作品選びの提案です。",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": {
+          "category": [
+            "anime",
+            "radio"
+          ]
+        }
+      },
+      {
+        "id": "hayami-saori",
+        "slug": "hayami-saori",
+        "status": "published",
+        "data": {
+          "title": "早見沙織",
+          "reading": "はやみ さおり",
+          "roman": "SAORI HAYAMI",
+          "agency": "アイムエンタープライズ",
+          "official_url": "https://www.imenterprise.jp/profile.php?id=74",
+          "works": "SPY×FAMILY：ヨル・フォージャー／鬼滅の刃：胡蝶しのぶ／ONE PIECE：ヤマト",
+          "excerpt": "ヨル、しのぶ、ヤマト。親しんだキャラクターの先に、まだ観ていない作品を見つける。",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "b0",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s0",
+                  "text": "ヨル、しのぶ、ヤマト。親しんだキャラクターの先に、まだ観ていない作品を見つける。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b1",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": "代表作から聴いてみる",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s2",
+                  "text": "SPY×FAMILY：ヨル・フォージャー",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s3",
+                  "text": "鬼滅の刃：胡蝶しのぶ",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b4",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s4",
+                  "text": "ONE PIECE：ヤマト",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b6",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s6",
+                  "text": "公式情報を確認する",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b7",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s7",
+                  "text": "出演歴・所属は公式プロフィールで確認できます。作品・役名は代表的な出演歴の抜粋です。全出演作品の一覧ではありません。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "source",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "official",
+                  "href": "https://www.imenterprise.jp/profile.php?id=74"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "link",
+                  "text": "アイムエンタープライズ 公式プロフィール",
+                  "marks": [
+                    "official"
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b8",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s8",
+                  "text": "掲載情報の確認日：2026年10月25日。紹介文は編集部による作品選びの提案です。",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": {
+          "category": [
+            "anime"
+          ]
+        }
+      },
+      {
+        "id": "uchida-maaya",
+        "slug": "uchida-maaya",
+        "status": "published",
+        "data": {
+          "title": "内田真礼",
+          "reading": "うちだ まあや",
+          "roman": "MAAYA UCHIDA",
+          "agency": "アイムエンタープライズ",
+          "official_url": "https://www.imenterprise.jp/profile.php?id=26",
+          "works": "中二病でも恋がしたい！：小鳥遊六花／ご注文はうさぎですか？：シャロ／青春ブタ野郎シリーズ：豊浜のどか",
+          "excerpt": "小鳥遊六花からシャロへ。キャラクターとの出会いを、次に観る作品の手がかりに。",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "b0",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s0",
+                  "text": "小鳥遊六花からシャロへ。キャラクターとの出会いを、次に観る作品の手がかりに。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b1",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": "代表作から聴いてみる",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s2",
+                  "text": "中二病でも恋がしたい！：小鳥遊六花",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s3",
+                  "text": "ご注文はうさぎですか？：シャロ",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b4",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s4",
+                  "text": "青春ブタ野郎シリーズ：豊浜のどか",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b6",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s6",
+                  "text": "公式情報を確認する",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b7",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s7",
+                  "text": "出演歴・所属は公式プロフィールで確認できます。作品・役名は代表的な出演歴の抜粋です。全出演作品の一覧ではありません。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "source",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "official",
+                  "href": "https://www.imenterprise.jp/profile.php?id=26"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "link",
+                  "text": "アイムエンタープライズ 公式プロフィール",
+                  "marks": [
+                    "official"
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b8",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s8",
+                  "text": "掲載情報の確認日：2026年10月25日。紹介文は編集部による作品選びの提案です。",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": {
+          "category": [
+            "anime"
+          ]
+        }
+      }
+    ],
+    "pages": [
+      {
+        "id": "about",
+        "slug": "about",
+        "status": "published",
+        "data": {
+          "title": "このサイトについて",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "b0",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s0",
+                  "text": "声をたどるは、声優と代表作をつなぐ独立したキュレーションサイトです。好きな役の声から、次に観る・遊ぶ作品に出会うことを目指しています。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b1",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": "編集方針",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s2",
+                  "text": "点数や人気順位はつけません。公式プロフィールを出典に、出演作品・役名を確認して掲載します。紹介文は編集部の視点です。各声優・所属事務所の公式サイトではありません。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b3",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s3",
+                  "text": "掲載内容について",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b4",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s4",
+                  "text": "出演歴は抜粋です。所属や公開情報が変わることがあるため、最新情報はリンク先の公式発表をご確認ください。肖像写真・キャラクター画像・音声は転載していません。",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "privacy",
+        "slug": "privacy",
+        "status": "published",
+        "data": {
+          "title": "プライバシーポリシー",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "b0",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s0",
+                  "text": "本サイトの公開ページには、広告や外部アクセス解析を組み込んでいません。表示テーマの選択を保存するCookieを使用します。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": "管理画面のログインには認証用Cookieを利用します。サイト配信・安全性維持のため、配信基盤がアクセス情報を処理する場合があります。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "b2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s2",
+                  "text": "公式プロフィールへの外部リンクを開くと、リンク先のプライバシーポリシーが適用されます。",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
